@@ -47,3 +47,66 @@ if (noteButton && physicsNote) {
     noteButton.setAttribute("aria-expanded", String(!isHidden));
   });
 }
+
+const sky = document.querySelector(".sky-map .hero-art");
+const map = document.querySelector(".sky-map .map");
+
+if (sky && map) {
+  const preview = new Image();
+  preview.src = "images/micro.webp";
+  let overlay;
+
+  map.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches || !sky.naturalWidth) return;
+    if (overlay) {
+      event.preventDefault();
+      return;
+    }
+
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const width = canvas.width = Math.min(1000, sky.clientWidth);
+    const height = canvas.height = Math.round(width * sky.naturalHeight / sky.naturalWidth);
+    if (!width || !height) return;
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.style.cssText = "position:absolute;top:0;left:0;width:100%;height:auto;pointer-events:none";
+    map.before(canvas);
+    overlay = canvas;
+    event.preventDefault();
+
+    const reveal = link.getAttribute("href") === "research.html" && preview.naturalWidth > 0;
+    const start = performance.now();
+    function draw(now) {
+      if (!canvas.isConnected) return;
+      const progress = Math.min(1, (now - start) / 380);
+      ctx.drawImage(sky, 0, 0, width, height);
+      if (reveal) {
+        const scale = Math.max(width / preview.naturalWidth, height / preview.naturalHeight);
+        const w = preview.naturalWidth * scale;
+        const h = preview.naturalHeight * scale;
+        ctx.globalAlpha = progress;
+        ctx.drawImage(preview, (width - w) / 2, (height - h) / 2, w, h);
+        ctx.globalAlpha = 1;
+      }
+      // Drag strips of the current frame sideways, then let the detail settle.
+      const strength = Math.sin(Math.PI * progress);
+      for (let row = 0; row < height; row += 12) {
+        const offset = Math.round(width * .095 * strength * Math.sin(row * .37 + progress * 3));
+        const strip = Math.min(12, height - row);
+        if (offset) ctx.drawImage(canvas, 0, row, width, strip, offset, row, width, strip);
+      }
+      if (progress < 1) requestAnimationFrame(draw);
+      else location.assign(link.href);
+    }
+    requestAnimationFrame(draw);
+  });
+
+  window.addEventListener("pageshow", () => {
+    overlay?.remove();
+    overlay = undefined;
+  });
+}
