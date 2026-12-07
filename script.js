@@ -82,7 +82,7 @@ if (sky && map) {
     const start = performance.now();
     function draw(now) {
       if (!canvas.isConnected) return;
-      const progress = Math.min(1, (now - start) / 380);
+      const progress = Math.min(1, (now - start) / 720);
       ctx.drawImage(sky, 0, 0, width, height);
       if (reveal) {
         const scale = Math.max(width / preview.naturalWidth, height / preview.naturalHeight);
@@ -93,10 +93,11 @@ if (sky && map) {
         ctx.globalAlpha = 1;
       }
       // Drag strips of the current frame sideways, then let the detail settle.
-      const strength = Math.sin(Math.PI * progress);
-      for (let row = 0; row < height; row += 12) {
-        const offset = Math.round(width * .095 * strength * Math.sin(row * .37 + progress * 3));
-        const strip = Math.min(12, height - row);
+      const strength = Math.min(1, progress / .2, (1 - progress) / .32);
+      const bandHeight = Math.max(8, Math.round(height / 20));
+      for (let row = 0; row < height; row += bandHeight) {
+        const offset = Math.round(width * .22 * strength * Math.sin(row / bandHeight * 1.9 + progress * 4));
+        const strip = Math.min(bandHeight, height - row);
         if (offset) ctx.drawImage(canvas, 0, row, width, strip, offset, row, width, strip);
       }
       if (progress < 1) requestAnimationFrame(draw);
