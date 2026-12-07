@@ -165,3 +165,88 @@ main > :last-child {
     grid-column: auto;
   }
 }
+
+
+/* Form layout and keyboard focus */
+.form-field {
+  margin: 0 0 1.25rem;
+}
+
+.form-field label,
+fieldset legend {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: #183247;
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  max-width: 34rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #536b78;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #183247;
+  font: inherit;
+}
+
+textarea {
+  display: block;
+  resize: vertical;
+}
+
+.field-help {
+  margin: 0.25rem 0 0;
+  color: #405765;
+  font-size: 0.9rem;
+}
+
+fieldset {
+  max-width: 34rem;
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #536b78;
+  border-radius: 5px;
+}
+
+fieldset legend {
+  padding: 0 0.25rem;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0.35rem 0;
+}
+
+.choice input {
+  width: auto;
+}
+
+.choice label {
+  cursor: pointer;
+}
+
+button {
+  padding: 0.65rem 1rem;
+  border: 1px solid #075e63;
+  border-radius: 5px;
+  background: #075e63;
+  color: #ffffff;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #064b4f;
+}
+
+:focus-visible {
+  outline: 3px solid #a04424;
+  outline-offset: 3px;
+}
