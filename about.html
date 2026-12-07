@@ -1,40 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About Cooper&rsquo;s Classroom</title>
+  <meta name="theme-color" content="#11112d">
+  <meta name="description" content="Meet Cooper: physics student, researcher, and future teacher.">
+  <title>About Cooper — physics, research, teaching</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
-<body>
-
-  <header>
-    <h1>About Cooper&rsquo;s Classroom</h1>
-    <nav aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="about.html" aria-current="page">About</a>
-      <a href="request.html">Request a Lesson</a>
-    </nav>
+<body class="about-page">
+  <a class="skip-link" href="#main">skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="Cooper home">cooper<span>®</span></a>
+    <p class="header-note">physics · research · teaching</p>
+    <span class="header-index">a little context / 03</span>
   </header>
+  <main id="main" class="page-shell">
+    <section class="about-hero section-pad">
+      <div class="about-copy">
+        <p class="eyebrow"><span class="status-dot"></span> hi, i’m cooper</p>
+        <h1>dad. husband.<br>veteran.<br><em>physics person.</em></h1>
+        <p class="intro-copy">I’m a physics student who likes big questions, clear explanations, and finding the picture hiding inside the math.</p>
+      </div>
+      <div class="portrait-frame">
+        <img src="images/cooper-portrait.jpeg" alt="Cooper standing outdoors in the sun, wearing glasses and a black jacket." class="portrait-photo">
+        <div class="portrait-orbit orbit-a"></div><div class="portrait-orbit orbit-b"></div>
+        <span class="portrait-label">cooper / in the wild</span>
+        <span class="portrait-note">currently thinking about something</span>
+        <span class="portrait-coordinates">34° N<br>77° W</span>
+      </div>
+    </section>
 
-  <main>
-    <h2>Who I Am</h2>
-    <p>
-      I'm a little bit of everything. A dad, a husband, a veteran, and a scientist.
-    </p>
+    <section class="about-story section-pad">
+      <p class="eyebrow">how i got here</p>
+      <div class="story-columns">
+        <h2>learning how<br>to learn changed<br>the whole thing.</h2>
+        <div>
+          <p>For a long time, I thought math was just something you were either naturally good at or not. I failed precalculus twice, and it took time to realize the problem wasn’t that I couldn’t learn it. I needed to learn how to learn it.</p>
+          <p>That shift took me from being intimidated by the material to studying physics and asking bigger questions about how the universe works. These days, I’m building toward graduate research and trying to make the ideas feel less far away for other people, too.</p>
+        </div>
+      </div>
+    </section>
 
-    <p>
-      Growing up, my parents hated math. Anytime I asked for help with homework, I heard
-      that it was too hard, or that there was no point learning it because we'd never use
-      it. It's not like we're rocket scientists. I picked up that attitude and carried it
-      for years. I failed precalculus twice. What finally changed was realizing it was
-      never about how hard the material is. It's about learning how to learn.
-    </p>
+    <section class="about-goals section-pad">
+      <p class="eyebrow">where i’m headed</p>
+      <div class="goal-grid">
+        <article class="goal-card goal-card--research"><span class="goal-index">01 / research</span><h2>follow the strange<br>behavior down.</h2><p>I’m drawn to fundamental physics: the places where particle and nuclear physics meet, where data raises a good question, and where a grounded idea might lead to something testable.</p></article>
+        <article class="goal-card goal-card--teaching"><span class="goal-index">02 / teaching</span><h2>make the hard part<br>feel possible.</h2><p>I want to teach because I know what it feels like to think math is out of reach. As a physics tutor next semester, I want to help students find a way into the material that makes sense to them.</p></article>
+      </div>
+    </section>
 
-    <p>
-      <a href="index.html">Back to the home page</a>
-    </p>
+    <section class="about-outro section-pad">
+      <p class="eyebrow">the long game</p>
+      <p>Do research that asks useful questions. Teach in a way that gives people room to ask their own.</p>
+      <a class="text-link dark-link" href="research.html">see the work <span aria-hidden="true">↗</span></a>
+    </section>
   </main>
-
+  <footer class="site-footer"><span>curious by profession (eventually).</span><span>cooper · 2026</span></footer>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="corner-menu" aria-label="Open site menu"><span class="menu-glyph" aria-hidden="true"><i></i><i></i></span><span class="menu-word">menu</span></button>
+  <nav class="corner-menu" id="corner-menu" aria-label="Main navigation" aria-hidden="true" inert>
+    <p class="eyebrow">where to?</p><a href="index.html"><span>01</span>home</a><a href="research.html"><span>02</span>research</a><a href="about.html" aria-current="page"><span>03</span>about</a><a href="request.html"><span>04</span>request a lesson</a>
+  </nav>
 </body>
 </html>

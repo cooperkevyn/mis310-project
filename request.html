@@ -3,23 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Request a Lesson | Cooper&rsquo;s Classroom</title>
+  <meta name="theme-color" content="#11112d">
+  <title>Request a Lesson — Cooper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
-<body>
+<body class="request-page">
 
-  <header>
-    <h1>Request a Lesson</h1>
+  <header class="legacy-header">
+    <h1>cooper / request a lesson</h1>
     <nav aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="request.html" aria-current="page">Request a Lesson</a>
+      <a href="index.html">home</a>
+      <a href="research.html">research</a>
+      <a href="about.html">about</a>
     </nav>
   </header>
 
-  <main>
+  <main class="legacy-main">
     <h2>What would you like to learn?</h2>
-    <p>
+    <p class="form-intro">
       If there is a physics or math topic you would like me to explain, send me a note.
       This form is for lesson requests and questions about the site.
     </p>
@@ -72,6 +77,12 @@
       <button type="submit">Send request</button>
     </form>
   </main>
+
+  <footer class="site-footer"><span>curiosity is always a valid topic.</span><span>cooper · 2026</span></footer>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="corner-menu" aria-label="Open site menu"><span class="menu-glyph" aria-hidden="true"><i></i><i></i></span><span class="menu-word">menu</span></button>
+  <nav class="corner-menu" id="corner-menu" aria-label="Main navigation" aria-hidden="true" inert>
+    <p class="eyebrow">where to?</p><a href="index.html"><span>01</span>home</a><a href="research.html"><span>02</span>research</a><a href="about.html"><span>03</span>about</a><a href="request.html" aria-current="page"><span>04</span>request a lesson</a>
+  </nav>
 
 </body>
 </html>
