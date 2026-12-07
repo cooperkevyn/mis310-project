@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request a Lesson | Cooper&rsquo;s Classroom</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>Request a Lesson</h1>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="request.html" aria-current="page">Request a Lesson</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>What would you like to learn?</h2>
+    <p>
+      If there is a physics or math topic you would like me to explain, send me a note.
+      This form is for lesson requests and questions about the site.
+    </p>
+
+    <form method="post" action="https://miswebapps.uncw.edu/mis310/form-submit.aspx">
+      <div class="form-field">
+        <label for="full-name">Your name</label>
+        <input type="text" id="full-name" name="full-name" autocomplete="name" required>
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+
+      <div class="form-field">
+        <label for="topic">Topic you want help with</label>
+        <select id="topic" name="topic" required>
+          <option value="">Choose a topic</option>
+          <option value="classical-mechanics">Classical mechanics</option>
+          <option value="differential-equations">Differential equations</option>
+          <option value="modern-physics">Modern physics</option>
+          <option value="other">Another topic</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="visit-date">Preferred date</label>
+        <input type="date" id="visit-date" name="visit-date">
+        <p class="field-help">Optional. Use this if you have a date in mind.</p>
+      </div>
+
+      <fieldset>
+        <legend>How should I reply?</legend>
+        <div class="choice">
+          <input type="radio" id="reply-email" name="reply-method" value="email" checked>
+          <label for="reply-email">Email</label>
+        </div>
+        <div class="choice">
+          <input type="radio" id="reply-site" name="reply-method" value="site">
+          <label for="reply-site">Through the site</label>
+        </div>
+      </fieldset>
+
+      <div class="form-field">
+        <label for="message">What would you like to know?</label>
+        <textarea id="message" name="message" rows="6" required></textarea>
+      </div>
+
+      <button type="submit">Send request</button>
+    </form>
+  </main>
+
+</body>
+</html>
