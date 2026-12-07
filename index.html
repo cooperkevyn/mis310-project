@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cooper&rsquo;s Classroom</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
@@ -46,6 +47,12 @@
           and the theories my colleagues and I postulate into pictures, animations and simulations. To make
           them tangible and interactive.
         </p>
+        <div class="physics-interaction">
+          <button type="button" id="physics-note-button" aria-expanded="false" aria-controls="physics-note">show the physics connection</button>
+          <p id="physics-note" class="physics-note is-hidden">
+            General relativity describes gravity as the way mass and energy shape spacetime. It also predicts effects like light bending near massive objects.
+          </p>
+        </div>
         <img src="images/emc-square.jpg"
              width="600"
              alt="A large outdoor mosaic in blue, orange, white and red vertical bands with Einstein's famous E equals M C squared in a pale circle. There are a few more physics and chemistry symbols across the wall.">
